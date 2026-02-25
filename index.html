@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soft English | Learning Materials</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- PASTEL COLOR PALETTE --- */
+        :root {
+            --bg-body: #FDFCF0;        /* Creamy White */
+            --bg-card: #FFFFFF;        /* Pure White */
+            
+            --primary: #FFB7B2;        /* Pastel Pink */
+            --primary-text: #D67D78;   /* Darker Pink */
+            
+            --secondary: #B5EAD7;      /* Pastel Mint */
+            --secondary-text: #7CB5A0; /* Darker Mint */
+            
+            --accent: #C7CEEA;         /* Pastel Lavender */
+            --accent-text: #8A92C2;    /* Darker Lavender */
+            
+            --text-main: #555555;      /* Soft Grey */
+            --text-light: #999999;
+            
+            --shadow: 0 10px 30px rgba(255, 183, 178, 0.2);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #FFF0F0;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-text);
+            text-decoration: none;
+        }
+        .logo span { color: var(--secondary-text); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(180deg, #FFF0F0 0%, var(--bg-body) 100%);
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--text-main);
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- PRODUCT GRID --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px 80px 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        /* --- CARD DESIGN --- */
+        .card {
+            background: var(--bg-card);
+            border-radius: 25px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .card-image-wrapper {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .card:hover .card-image {
+            transform: scale(1.05);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #fff;
+            color: var(--text-main);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .card-body {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-category {
+            font-size: 0.85rem;
+            color: var(--accent-text);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .card-desc {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            gap: 10px; /* Space between buttons */
+        }
+
+        .price {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--secondary-text);
+            white-space: nowrap; /* Prevent price breaking */
+        }
+
+        /* Button Group */
+        .btn-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-details {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            font-family: 'Nunito', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .btn-details:hover {
+            background-color: var(--primary-text);
+            transform: scale(1.05);
+        }
+
+        /* NEW BUY BUTTON STYLE */
+        .btn-buy-card {
+            background-color: var(--secondary);
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: transform 0.2s, background 0.2s;
+            font-family: 'Nunito', sans-serif;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            display: inline-block;
+        }
+
+        .btn-buy-card:hover {
+            background-color: var(--secondary-text);
+            transform: scale(1.05);
+        }
+
+        /* --- MODAL STYLES --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-box {
+            background: white;
+            width: 100%;
+            max-width: 850px;
+            border-radius: 30px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 2rem;
+            color: var(--text-light);
+            cursor: pointer;
+            z-index: 20;
+            line-height: 0.5;
+            background: #f0f0f0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+        }
+        .close-btn:hover { background: #e0e0e0; color: var(--text-main); }
+
+        .modal-carousel {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            background: #f9f9f9;
+        }
+
+        .modal-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+        .modal-img.active { display: block; }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.2s;
+        }
+        .carousel-nav:hover { transform: translateY(-50%) scale(1.1); }
+        .prev { left: 20px; }
+        .next { right: 20px; }
+
+        .modal-info { padding: 40px; }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .modal-title { font-size: 2rem; color: var(--text-main); margin: 0; font-weight: 800; }
+        .modal-price { font-size: 1.8rem; color: var(--primary-text); font-weight: 800; background: #FFF0F0; padding: 5px 15px; border-radius: 15px; }
+
+        .modal-desc { color: var(--text-light); margin-bottom: 30px; font-size: 1.1rem; }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 30px;
+            background: #F4F9F7;
+            padding: 25px;
+            border-radius: 20px;
+        }
+        .features-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            font-size: 1rem;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+        .features-list li::before { content: "♥"; color: var(--primary); font-size: 1.2rem; margin-right: 12px; }
+
+        .btn-buy-large {
+            display: block;
+            width: 100%;
+            background-color: var(--secondary);
+            color: white;
+            text-align: center;
+            padding: 18px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.2rem;
+            transition: background 0.2s;
+            box-shadow: 0 10px 20px rgba(181, 234, 215, 0.4);
+        }
+        .btn-buy-large:hover { background-color: var(--secondary-text); transform: translateY(-2px); }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">Soft<span>English</span></a>
+            <div style="font-weight: 700; color: var(--text-light);">Materials Shop</div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Learn English with Joy</h1>
+        <p>Cute, interactive, and effective resources for teachers and students.</p>
+    </section>
+
+    <div class="container">
+        <div class="grid">
+
+            <!-- PRODUCT 1 -->
+            <div class="card">
+                <div class="card-image-wrapper">
+                    <span class="badge">PDF</span>
+                    <!-- Image 1: Pastel Notebook -->
+                    <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=800" alt="Workbook" class="card-image">
+                </div>
+                <div class="card-body">
+                    <div class="card-category">Grammar</div>
+                    <h3 class="card-title">Pastel Tenses Workbook</h3>
+                    <p class="card-desc">A colorful workbook covering all major tenses with cute illustrations.</p>
+                    <div class="card-footer">
+                        <span class="price">$10.00</span>
+                        <div class="btn-group">
+                            <button class="btn-details" onclick="openModal('prod-1')">Details</button>
+                            <!-- Direct Buy Link -->
+                            <a href="https://your-payment-link.com/1" class="btn-buy-card" target="_blank">Buy</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCT 2 -->
+            <div class="card">
+                <div class="card-image-wrapper">
+                    <span class="badge">Digital</span>
+                    <!-- Image 2: Mint Green Stationery -->
+                    <img src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&q=80&w=800" alt="Flashcards" class="card-image">
+                </div>
+                <div class="card-body">
+                    <div class="card-category">Vocabulary</div>
+                    <h3 class="card-title">Daily Routine Deck</h3>
+                    <p class="card-desc">Mint-themed flashcards for learning everyday verbs and phrases.</p>
+                    <div class="card-footer">
+                        <span class="price">$7.50</span>
+                        <div class="btn-group">
+                            <button class="btn-details" onclick="openModal('prod-2')">Details</button>
+                            <a href="https://your-payment-link.com/2" class="btn-buy-card" target="_blank">Buy</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCT 3 -->
+            <div class="card">
+                <div class="card-image-wrapper">
+                    <span class="badge">Printable</span>
+                    <!-- Image 3: Purple/Blue Study Setup -->
+                    <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&q=80&w=800" alt="Games" class="card-image">
+                </div>
+                <div class="card-body">
+                    <div class="card-category">Speaking</div>
+                    <h3 class="card-title">Lavender Bingo Set</h3>
+                    <p class="card-desc">A set of 30 bingo cards to practice vocabulary in a fun way.</p>
+                    <div class="card-footer">
+                        <span class="price">$4.00</span>
+                        <div class="btn-group">
+                            <button class="btn-details" onclick="openModal('prod-3')">Details</button>
+                            <a href="https://your-payment-link.com/3" class="btn-buy-card" target="_blank">Buy</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MODAL POPUP -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-box">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            
+            <div class="modal-carousel">
+                <button class="carousel-nav prev" onclick="moveSlide(-1)">&#10094;</button>
+                <img id="m-img" class="modal-img active" src="" alt="">
+                <button class="carousel-nav next" onclick="moveSlide(1)">&#10095;</button>
+            </div>
+
+            <div class="modal-info">
+                <div class="modal-header">
+                    <h2 id="m-title" class="modal-title">Title</h2>
+                    <span id="m-price" class="modal-price">$0.00</span>
+                </div>
+                
+                <p id="m-desc" class="modal-desc">Description...</p>
+
+                <ul class="features-list" id="m-features"></ul>
+
+                <a href="#" id="m-link" class="btn-buy-large" target="_blank">Get it Now!</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* --- CONFIGURATION --- */
+        
+        const products = {
+            'prod-1': {
+                title: "Pastel Tenses Workbook",
+                price: "$10.00",
+                desc: "Make grammar fun! This workbook uses a pastel color scheme to help students distinguish between different tenses. Includes 40 pages of exercises.",
+                features: ["Instant PDF Download", "40 Pages of Exercises", "Answer Key Included", "A4 Printable Format"],
+                buyLink: "https://your-payment-link.com/1",
+                // You can add more images for the carousel here
+                images: [
+                    "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&q=80&w=800" 
+                ]
+            },
+            'prod-2': {
+                title: "Daily Routine Deck",
+                price: "$7.50",
+                desc: "Master your daily verbs with these beautiful mint-green flashcards. Perfect for ESL beginners.",
+                features: ["50 Digital Cards", "Anki/Quizlet Ready", "High Quality Images", "Beginner Friendly"],
+                buyLink: "https://your-payment-link.com/2",
+                images: [
+                    "https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1531346878377-a513bc95ba0d?auto=format&fit=crop&q=80&w=800"
+                ]
+            },
+            'prod-3': {
+                title: "Lavender Bingo Set",
+                price: "$4.00",
+                desc: "A fun classroom activity. Includes 30 unique cards and a caller sheet. Great for vocabulary review.",
+                features: ["30 Unique Cards", "Caller Sheet Included", "Color & B&W Versions", "Easy to Print"],
+                buyLink: "https://your-payment-link.com/3",
+                images: [
+                    "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&q=80&w=800",
+                    "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&q=80&w=800"
+                ]
+            }
+        };
+
+        /* --- LOGIC --- */
+        let currentSlide = 0;
+        let currentImages = [];
+
+        const modal = document.getElementById('productModal');
+        const mImg = document.getElementById('m-img');
+        const mTitle = document.getElementById('m-title');
+        const mDesc = document.getElementById('m-desc');
+        const mPrice = document.getElementById('m-price');
+        const mLink = document.getElementById('m-link');
+        const mFeatures = document.getElementById('m-features');
+
+        function openModal(id) {
+            const data = products[id];
+            if(!data) return;
+
+            mTitle.innerText = data.title;
+            mPrice.innerText = data.price;
+            mDesc.innerText = data.desc;
+            mLink.href = data.buyLink;
+
+            mFeatures.innerHTML = "";
+            data.features.forEach(feat => {
+                const li = document.createElement('li');
+                li.innerText = feat;
+                mFeatures.appendChild(li);
+            });
+
+            currentImages = data.images;
+            currentSlide = 0;
+            updateImage();
+
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        window.onclick = function(e) {
+            if (e.target == modal) closeModal();
+        }
+
+        function moveSlide(dir) {
+            currentSlide += dir;
+            if(currentSlide >= currentImages.length) currentSlide = 0;
+            if(currentSlide < 0) currentSlide = currentImages.length - 1;
+            updateImage();
+        }
+
+        function updateImage() {
+            if(currentImages.length > 0) {
+                mImg.src = currentImages[currentSlide];
+            }
+        }
+    </script>
+</body>
+</html>
